@@ -1,0 +1,87 @@
+your task is to build web application
+Teck Stack:
+FE : HTML,Tailwind,CSS,JS
+BE : nodejs, sqlite
+brand name : Saojii 
+Brand Logo: Saoji_logo.png
+brand type : restaurant website
+brand tagline : The taste of nagpur
+
+important
+1.deployable on vercel
+2. stick most photos and videos  on veg cuisine, 
+3. use visual like video and images for better understanding 
+
+most important part
+SEO:-
+1. add meta title, meta desc,meta keywords as per popular keywords relevant to this brand
+2. create at least 5 blogs to gain maximum traffic
+3. make sure website follows all the google and bing SEO rules
+4.create sitemap.xml, robots,txt(allow all bots)
+5.terms abd condition,privacy policy,gdpr compliance,cookie policy acceptance
+
+UI/UX
+use best ui/ux with advanced animations relevant to the brand
+
+Build a premium, modern, fully responsive brand website for **SAOJII – The Taste of Nagpur**, an authentic Saoji food brand originating from Nagpur, Maharashtra, with an ambition to expand across India.
+
+### 1. Brand Identity & Design
+- Premium, bold, authentic Indian food branding.
+- Black, white and deep red visual palette with subtle gold accents.
+- Bold typography, elegant layouts and professional food photography.
+- Modern UI/UX with cinematic visuals, smooth scrolling and meaningful animations.
+- Fully responsive across desktop, tablet and mobile.
+
+### 2. Navigation
+Home | Our Story | Our Menu | Our Outlets | Experiences | Franchise | Careers | Contact
+
+### 3. Website Pages & Features
+
+**Home:** Cinematic hero section with the headline "Born in Nagpur. Loved Across India.", brand introduction, Saoji heritage, signature dishes, brand highlights, outlet discovery and customer stories.
+
+**Our Story:** Showcase Saoji cuisine's origins, Nagpur's food culture, traditional spices, cooking methods and SAOJII's brand journey. Use authentic storytelling and editorial visuals.
+
+**Our Menu:** Premium digital menu featuring Saoji specials, vegetarian dishes, limited chicken and mutton specialities, traditional thalis, breads, rice and beverages. Include food photography, descriptions, veg/non-veg filters and downloadable menus.
+
+**Our Outlets:** City and PIN-code search, interactive India map, outlet listings, photographs, addresses, contact details, opening hours and Google Maps directions. Design for a growing 60+ outlet network.
+
+**Experiences:** Family dining, birthdays, celebrations, corporate events and group dining with reservation enquiry functionality.
+
+**Franchise:** Brand opportunity, franchise enquiry form, business information and application process.
+
+**Careers & Contact:** Job opportunities, contact forms, customer support and social media links.
+
+**Our Journal:** Food culture, Saoji heritage, recipes, stories and brand updates.
+
+### 4. Additional Brand Features
+- SAOJII Club: Customer loyalty and rewards.
+- Taste Across India: Regional campaigns and brand expansion stories.
+- SAOJII Stories: Customer experiences and restaurant events.
+
+### 5. SEO & Performance
+Implement strong technical and on-page SEO:
+- SEO-friendly URLs, page titles and meta descriptions.
+- Semantic HTML and proper heading hierarchy.
+- Local SEO and restaurant structured data.
+- Open Graph and social sharing metadata.
+- XML sitemap, robots.txt and canonical URLs.
+- Optimized images, descriptive alt text and lazy loading.
+- Fast loading, Core Web Vitals optimization.
+- Google Analytics and Search Console integration.
+
+Target relevant searches around Saoji cuisine, authentic Nagpur food, Saoji restaurants and restaurant locations across India.
+
+### 6. Technical Stack
+Frontend: React + Vite + Tailwind CSS.
+Backend: Python FastAPI.
+Database: PostgreSQL.
+Integrations: Google Maps, media storage, email services and analytics.
+
+Keep the architecture scalable and component-based. Implement backend functionality only where required; avoid unnecessary complexity.
+
+### 7. Overall Objective
+Create a premium digital identity that communicates SAOJII's culinary heritage, showcases its food, helps customers discover nearby outlets and generates franchise enquiries.
+
+**Brand tagline:** A Heritage of Flavour. A Tradition of Excellence.
+
+The website should feel like an established national food brand, not a generic restaurant template.

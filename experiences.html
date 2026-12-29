@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiences &amp; Table Reservations | SAOJII – Family Dining, Celebrations &amp; Corporate Events</title>
+  <meta name="description" content="Host family dinners, birthdays, anniversaries, and corporate feasts at SAOJII. Reserve your table or enquire for private group dining." />
+  <meta name="keywords" content="SAOJII table booking, family dining Nagpur, corporate catering Saoji, birthday celebration restaurant, private dining" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://saojii.com/experiences.html" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-[#080808] text-[#FAF8F5] antialiased">
+  <div id="site-header"></div>
+
+  <main class="pt-24 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="text-xs uppercase tracking-[0.3em] text-[#D4AF37] font-semibold">Hospitality &amp; Celebrations</span>
+      <h1 class="font-serif-display text-5xl font-bold text-white mt-2">Curated SAOJII Experiences</h1>
+      <p class="text-stone-300 mt-3 leading-relaxed">
+        Whether it’s an intimate family dinner over brass Maharaja Thalis, a milestone birthday, or a 100-guest corporate gala—we craft unforgettable Nagpur hospitality.
+      </p>
+    </div>
+
+    <!-- Experience Pillars -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mb-20">
+      <div class="saoji-card rounded-2xl overflow-hidden" data-reveal>
+        <img src="assets/images/restaurant-interior.jpg" alt="SAOJII Family Dining" loading="lazy" class="w-full h-52 object-cover" />
+        <div class="p-6">
+          <h2 class="font-serif-display text-2xl font-bold text-[#D4AF37]">Family Dining</h2>
+          <p class="text-sm text-stone-400 mt-2 leading-relaxed">Warm booth seating, custom spice levels for elders and kids, and generous Vidarbha hospitality.</p>
+        </div>
+      </div>
+      <div class="saoji-card rounded-2xl overflow-hidden" data-reveal data-delay="100">
+        <img src="assets/images/hero-saoji-feast.jpg" alt="Birthdays and Celebrations" loading="lazy" class="w-full h-52 object-cover" />
+        <div class="p-6">
+          <h2 class="font-serif-display text-2xl font-bold text-[#D4AF37]">Birthdays &amp; Celebrations</h2>
+          <p class="text-sm text-stone-400 mt-2 leading-relaxed">Dedicated celebration tables, complimentary Ghee Puran Poli platter, and curated tasting menus.</p>
+        </div>
+      </div>
+      <div class="saoji-card rounded-2xl overflow-hidden" data-reveal data-delay="200">
+        <img src="assets/images/veg-paneer-saoji.jpg" alt="Corporate Events and Group Dining" loading="lazy" class="w-full h-52 object-cover" />
+        <div class="p-6">
+          <h2 class="font-serif-display text-2xl font-bold text-[#D4AF37]">Corporate &amp; Group Feasts</h2>
+          <p class="text-sm text-stone-400 mt-2 leading-relaxed">Private dining rooms and bespoke vegetarian &amp; classic Saoji banquet spreads for teams of 15–150.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reservation Form -->
+    <section id="reserve" class="max-w-3xl mx-auto saoji-card rounded-3xl p-8 sm:p-10 border border-[#D4AF37]/35">
+      <div class="text-center mb-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">Instant Request</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-white mt-1">Reserve a Table or Event</h2>
+      </div>
+      <form id="reservation-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <input type="text" name="name" required placeholder="Full Name *" class="px-4 py-3 rounded-xl bg-black/70 border border-white/15 focus:border-[#D4AF37] outline-none text-sm text-white" />
+        <input type="email" name="email" required placeholder="Email Address *" class="px-4 py-3 rounded-xl bg-black/70 border border-white/15 focus:border-[#D4AF37] outline-none text-sm text-white" />
+        <input type="tel" name="phone" required placeholder="Mobile Number *" class="px-4 py-3 rounded-xl bg-black/70 border border-white/15 focus:border-[#D4AF37] outline-none text-sm text-white" />
+        <select name="outlet" required class="px-4 py-3 rounded-xl bg-black/70 border border-white/15 focus:border-[#D4AF37] outline-none text-sm text-white">
+          <option value="">Select Preferred Outlet *</option>
+          <option value="Nagpur - Dharampeth Flagship">Nagpur — Dharampeth Flagship</option>
+          <option value="Nagpur - Sadar Heritage">Nagpur — Sadar Heritage</option>
+          <option value="Pune - Koregaon Park">Pune — Koregaon Park</option>
+          <option value="Mumbai - Bandra West">Mumbai — Bandra West</option>
+          <option value="Bengaluru - Indiranagar">Bengaluru — Indiranagar</option>
+          <option value="Hyderabad - Jubilee Hills">Hyderabad — Jubilee Hills</option>
+          <option value="Delhi NCR - Connaught Place">Delhi NCR — Connaught Place</option>
+        </select>
+        <select name="occasion" class="px-4 py-3 rounded-xl bg-black/70 border border-white/15 focus:border-[#D4AF37] outline-none text-sm text-white">
+          <option value="Family Dining">Family Dining</option>
+          <option value="Birthday / Anniversary">Birthday / Anniversary</option>
+          <option value="Corporate Event">Corporate Event</option>
+          <option value="Group Celebration (10+)">Group Celebration (10+ Guests)</option>
+        </select>
+        <input type="number" name="guests" min="1" max="150" value="4" placeholder="Number of Guests" class="px-4 py-3 rounded-xl bg-black/70 border border-white/15 focus:border-[#D4AF37] outline-none text-sm text-white" />
+        <input type="date" name="date" required class="px-4 py-3 rounded-xl bg-black/70 border border-white/15 focus:border-[#D4AF37] outline-none text-sm text-white" />
+        <input type="time" name="time" value="19:30" class="px-4 py-3 rounded-xl bg-black/70 border border-white/15 focus:border-[#D4AF37] outline-none text-sm text-white" />
+        <textarea name="notes" rows="3" placeholder="Special requests (e.g. Pure Veg Table, Mild Spice, Birthday Cake)..." class="sm:col-span-2 px-4 py-3 rounded-xl bg-black/70 border border-white/15 focus:border-[#D4AF37] outline-none text-sm text-white"></textarea>
+        <button type="submit" class="sm:col-span-2 py-4 rounded-full bg-gradient-to-r from-[#8B0000] to-[#B91C1C] text-white text-xs uppercase tracking-[0.2em] font-bold border border-[#D4AF37]/50 hover:opacity-95 transition">
+          Confirm Reservation Enquiry
+        </button>
+      </form>
+      <div id="reservation-feedback" class="hidden"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shared.js"></script>
+  <script>
+    const form = document.getElementById('reservation-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      window.submitSaojiiForm('/api/reservations', Object.fromEntries(fd.entries()), document.getElementById('reservation-feedback'), form);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "saojii-restaurant-web",
+  "version": "1.0.0",
+  "description": "SAOJII - The Taste of Nagpur | Authentic Saoji Culinary Brand Website & Node.js + SQLite Backend",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node api/index.js",
+    "dev": "node api/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "sql.js": "^1.11.0"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}

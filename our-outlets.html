@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Outlets | SAOJII – 60+ Kitchens Across India (Nagpur, Pune, Mumbai, Bengaluru, Delhi)</title>
+  <meta name="description" content="Find a SAOJII restaurant near you. Search by city or PIN code across our 60+ outlets in Nagpur, Pune, Mumbai, Bengaluru, Hyderabad, Delhi NCR, and more." />
+  <meta name="keywords" content="SAOJII outlets, Saoji restaurant near me, Nagpur Saoji restaurant, Pune Saoji, Mumbai Saoji, Bengaluru Saoji, Delhi Saoji" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://saojii.com/our-outlets.html" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-[#080808] text-[#FAF8F5] antialiased">
+  <div id="site-header"></div>
+
+  <main class="pt-24 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="pb-10 border-b border-white/10">
+      <span class="text-xs uppercase tracking-[0.3em] text-[#D4AF37] font-semibold">Pan-India Network • 60+ Kitchens &amp; Growing</span>
+      <h1 class="font-serif-display text-5xl font-bold text-white mt-2">Our Outlets Across India</h1>
+      <p class="text-stone-400 mt-2 max-w-2xl text-sm sm:text-base">
+        Search by city, locality, or 6-digit PIN code—or click any hub on our interactive India map to discover your nearest SAOJII dining room.
+      </p>
+    </div>
+
+    <!-- Search + Interactive India Map -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-10 items-start">
+      <!-- Interactive India Map -->
+      <div class="lg:col-span-5 saoji-card rounded-2xl p-6 border border-[#D4AF37]/25">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-serif-display text-2xl font-bold text-white">Interactive India Map</h2>
+          <button id="reset-map-btn" class="text-xs uppercase tracking-wider text-[#D4AF37] hover:underline">Show All</button>
+        </div>
+        <div class="relative w-full aspect-[4/4.5] bg-[#0b0b0b] rounded-xl border border-white/10 overflow-hidden p-4">
+          <!-- Stylized India Map Silhouette + Interactive City Nodes -->
+          <svg viewBox="0 0 100 105" class="w-full h-full">
+            <path d="M37 8 L46 6 L52 13 L49 18 L57 22 L65 28 L76 31 L84 35 L80 43 L73 46 L72 52 L61 58 L54 68 L48 79 L41 92 L37 94 L32 82 L27 68 L22 57 L16 50 L15 41 L23 36 L27 28 L31 18 Z" fill="#181212" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="0.8"/>
+            <g id="india-map-pins"></g>
+          </svg>
+        </div>
+        <p class="text-xs text-stone-400 mt-3 text-center">Click any gold pin to filter outlets in that city.</p>
+      </div>
+
+      <!-- Search & Outlet List -->
+      <div class="lg:col-span-7">
+        <div class="flex flex-col sm:flex-row gap-3 mb-6">
+          <input type="search" id="outlet-search" placeholder="Search city, area, or PIN code (e.g. 440010, Pune, Bandra)..." class="flex-1 px-5 py-3.5 rounded-full bg-[#151515] border border-white/15 focus:border-[#D4AF37] outline-none text-sm text-white placeholder-stone-500" />
+          <select id="state-filter" class="px-4 py-3.5 rounded-full bg-[#151515] border border-white/15 text-xs uppercase tracking-wider text-stone-200 outline-none focus:border-[#D4AF37]">
+            <option value="all">All States</option>
+          </select>
+        </div>
+
+        <div id="outlet-count" class="text-xs uppercase tracking-widest text-[#D4AF37] mb-4"></div>
+        <div id="outlets-list" class="grid grid-cols-1 md:grid-cols-2 gap-5 max-h-[680px] overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shared.js"></script>
+  <script>
+    const outlets = window.SAOJII_DATA.outlets;
+    const searchInput = document.getElementById('outlet-search');
+    const stateFilter = document.getElementById('state-filter');
+    const listEl = document.getElementById('outlets-list');
+    const countEl = document.getElementById('outlet-count');
+
+    // Populate state dropdown
+    const states = [...new Set(outlets.map(o => o.state))].sort();
+    states.forEach(st => {
+      const opt = document.createElement('option');
+      opt.value = st;
+      opt.textContent = st;
+      stateFilter.appendChild(opt);
+    });
+
+    // Render interactive map pins (unique cities)
+    const cityHubs = [];
+    const seenCities = new Set();
+    outlets.forEach(o => {
+      if (!seenCities.has(o.city)) {
+        seenCities.add(o.city);
+        cityHubs.push(o);
+      }
+    });
+
+    const pinsGroup = document.getElementById('india-map-pins');
+    pinsGroup.innerHTML = cityHubs.map(c => `
+      <g class="cursor-pointer group" onclick="filterByCity('${c.city}')">
+        <circle cx="${c.coords.x}" cy="${c.coords.y}" r="${c.city === 'Nagpur' ? 2.4 : 1.6}" fill="${c.city === 'Nagpur' ? '#DC2626' : '#D4AF37'}" stroke="#fff" stroke-width="0.4" />
+        <text x="${c.coords.x + 2.5}" y="${c.coords.y + 1}" font-size="2.8" fill="#FAF8F5" font-weight="${c.city === 'Nagpur' ? 'bold' : 'normal'}">${c.city}</text>
+      </g>
+    `).join('');
+
+    window.filterByCity = function (city) {
+      searchInput.value = city;
+      stateFilter.value = 'all';
+      renderOutlets();
+    };
+
+    document.getElementById('reset-map-btn').addEventListener('click', () => {
+      searchInput.value = '';
+      stateFilter.value = 'all';
+      renderOutlets();
+    });
+
+    function renderOutlets() {
+      const q = searchInput.value.trim().toLowerCase();
+      const st = stateFilter.value;
+
+      const filtered = outlets.filter(o => {
+        const matchState = st === 'all' || o.state === st;
+        const matchQuery = !q || o.city.toLowerCase().includes(q) || o.name.toLowerCase().includes(q) || o.address.toLowerCase().includes(q) || o.pin.includes(q) || o.state.toLowerCase().includes(q);
+        return matchState && matchQuery;
+      });
+
+      countEl.textContent = `Showing ${filtered.length} featured kitchens (60+ total network across India)`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="col-span-full py-12 text-center text-stone-400">No outlets found for "${searchInput.value}". Try Nagpur, Pune, Mumbai, Bengaluru, or Delhi.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(o => `
+        <article class="saoji-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-32 overflow-hidden relative">
+            <img src="assets/images/restaurant-interior.jpg" alt="${o.name}" loading="lazy" class="w-full h-full object-cover opacity-80" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/80 text-[#D4AF37] text-[10px] uppercase tracking-wider font-semibold border border-[#D4AF37]/30">${o.type}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif-display text-xl font-bold text-white">${o.name}</h3>
+              <p class="text-xs text-stone-400 mt-1">${o.address} • PIN: ${o.pin}</p>
+              <div class="mt-3 space-y-1 text-xs text-stone-300">
+                <div>🕒 ${o.hours}</div>
+                <div>📞 ${o.phone}</div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.name + ' ' + o.address)}" target="_blank" rel="noopener" class="text-xs uppercase tracking-wider text-[#D4AF37] hover:underline font-semibold">
+                Google Maps Directions ↗
+              </a>
+              <a href="experiences.html#reserve" class="text-xs uppercase tracking-wider text-white hover:text-[#D4AF37]">Book Table</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Check URL query ?q=
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('q')) {
+      searchInput.value = urlParams.get('q');
+    }
+
+    searchInput.addEventListener('input', renderOutlets);
+    stateFilter.addEventListener('change', renderOutlets);
+    document.addEventListener('DOMContentLoaded', renderOutlets);
+  </script>
+</body>
+</html>

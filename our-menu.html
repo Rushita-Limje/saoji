@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Menu | SAOJII – Vegetarian Saoji Specials, Thalis &amp; Nagpur Classics</title>
+  <meta name="description" content="Explore SAOJII’s digital menu: Nagpur Patodi Rassa, Royal Saoji Paneer, Tarri Poha, Maharaja Veg Thali, hand-patted Bhakri, and Kokum Solkadhi." />
+  <meta name="keywords" content="SAOJII menu, Saoji veg menu, Patodi Rassa price, Saoji Paneer, Nagpur Thali, Tarri Poha, Saoji food delivery" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://saojii.com/our-menu.html" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-[#080808] text-[#FAF8F5] antialiased">
+  <div id="site-header"></div>
+
+  <main class="pt-24 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/10">
+      <div>
+        <span class="text-xs uppercase tracking-[0.3em] text-[#D4AF37] font-semibold">Crafted with 32-Spice Kala Masala</span>
+        <h1 class="font-serif-display text-5xl font-bold text-white mt-2">Our Digital Menu</h1>
+        <p class="text-stone-400 mt-2 max-w-2xl text-sm sm:text-base">
+          Highlighting our celebrated <strong class="text-emerald-400">Pure Vegetarian Saoji Specials</strong>, traditional Vidarbha Thalis, hand-patted breads, and limited heritage non-veg classics.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-full border border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black text-xs uppercase tracking-widest font-bold transition">
+          ↓ Download / Print Menu PDF
+        </button>
+        <a href="experiences.html#reserve" class="px-5 py-2.5 rounded-full bg-[#8B0000] hover:bg-[#B91C1C] text-white text-xs uppercase tracking-widest font-bold transition">
+          Reserve a Table
+        </a>
+      </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="py-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2" id="diet-filters">
+        <button data-diet="all" class="diet-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold bg-[#8B0000] text-white border border-[#D4AF37]/40">All Dishes</button>
+        <button data-diet="veg" class="diet-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold bg-white/5 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-950/50">● Pure Veg Only</button>
+        <button data-diet="nonveg" class="diet-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold bg-white/5 text-red-300 border border-red-500/30 hover:bg-red-950/50">▲ Limited Non-Veg</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <select id="category-filter" class="px-4 py-2.5 rounded-full bg-[#151515] border border-white/15 text-xs uppercase tracking-wider text-stone-200 outline-none focus:border-[#D4AF37]">
+          <option value="all">All Categories</option>
+          <option value="Veg Specials">Veg Specials</option>
+          <option value="Traditional Thalis">Traditional Thalis</option>
+          <option value="Breads & Rice">Breads &amp; Rice</option>
+          <option value="Beverages & Desserts">Beverages &amp; Desserts</option>
+          <option value="Limited Non-Veg">Limited Non-Veg</option>
+        </select>
+        <input type="search" id="menu-search" placeholder="Search dishes (e.g. Patodi, Paneer)..." class="px-4 py-2.5 rounded-full bg-[#151515] border border-white/15 text-sm text-white placeholder-stone-500 outline-none focus:border-[#D4AF37] w-full sm:w-64" />
+      </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shared.js"></script>
+  <script>
+    let activeDiet = 'all';
+    let activeCategory = 'all';
+    let searchTerm = '';
+
+    function renderSpiceMeter(level) {
+      let dots = '';
+      for (let i = 1; i <= 5; i++) {
+        dots += `<span class="spice-dot ${i <= level ? 'active' : ''}"></span>`;
+      }
+      return `<div class="flex items-center gap-1" title="Spice Level ${level}/5">${dots}</div>`;
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const items = window.SAOJII_DATA.menu.filter(item => {
+        const matchDiet = activeDiet === 'all' || item.type === activeDiet;
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchSearch = item.name.toLowerCase().includes(searchTerm) || item.description.toLowerCase().includes(searchTerm);
+        return matchDiet && matchCat && matchSearch;
+      });
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-16 text-stone-400">No dishes match your filter. Try clearing the search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <article class="saoji-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div class="absolute top-3 left-3 flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-black/80 backdrop-blur border border-white/15 flex items-center gap-1.5 text-[10px] uppercase tracking-wider">
+                <span class="${item.type === 'veg' ? 'veg-badge' : 'nonveg-badge'}"></span>
+                ${item.type === 'veg' ? 'Veg' : 'Non-Veg'}
+              </span>
+              ${item.bestseller ? '<span class="px-2.5 py-1 rounded-full bg-[#D4AF37] text-black text-[10px] font-bold uppercase tracking-wider">Bestseller</span>' : ''}
+            </div>
+            <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/85 text-[#D4AF37] font-bold text-sm border border-[#D4AF37]/30">
+              ₹${item.price}
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] uppercase tracking-widest text-stone-500">${item.category}</span>
+                ${renderSpiceMeter(item.spice)}
+              </div>
+              <h2 class="font-serif-display text-2xl font-bold text-white mt-1.5">${item.name}</h2>
+              <p class="text-sm text-stone-400 mt-2 leading-relaxed">${item.description}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.diet-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDiet = btn.dataset.diet;
+        document.querySelectorAll('.diet-btn').forEach(b => b.classList.remove('bg-[#8B0000]', 'text-white'));
+        btn.classList.add('bg-[#8B0000]', 'text-white');
+        renderMenu();
+      });
+    });
+
+    document.getElementById('category-filter').addEventListener('change', (e) => {
+      activeCategory = e.target.value;
+      renderMenu();
+    });
+
+    document.getElementById('menu-search').addEventListener('input', (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderMenu();
+    });
+
+    document.addEventListener('DOMContentLoaded', renderMenu);
+  </script>
+</body>
+</html>
